@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    TechService SOAP Contract (XSD)
+    Operación: completarOrden — usada por técnicos de campo (rol TECNICO)
+    Namespace: http://techservice.com/ws
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://techservice.com/ws"
+           xmlns:tns="http://techservice.com/ws"
+           elementFormDefault="qualified">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         REQUEST: completarOrdenRequest
+         Enviado por el técnico para marcar una orden como COMPLETADA
+         ═══════════════════════════════════════════════════════════ -->
+    <xs:element name="completarOrdenRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- ID de la orden de trabajo a completar -->
+                <xs:element name="ordenId" type="xs:long" minOccurs="1"/>
+                <!-- Username del técnico (para trazabilidad) -->
+                <xs:element name="tecnicoUsername" type="xs:string" minOccurs="1"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         RESPONSE: completarOrdenResponse
+         Confirmación de la operación con datos actualizados
+         ═══════════════════════════════════════════════════════════ -->
+    <xs:element name="completarOrdenResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ordenId"     type="xs:long"    minOccurs="1"/>
+                <xs:element name="estado"      type="xs:string"  minOccurs="1"/>
+                <xs:element name="mensaje"     type="xs:string"  minOccurs="1"/>
+                <xs:element name="exitoso"     type="xs:boolean" minOccurs="1"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
